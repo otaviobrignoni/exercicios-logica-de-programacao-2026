@@ -14,28 +14,15 @@ class Program
         (string Nome, Action Metodo)[] exercicios =
         [
             ("1. Volume de uma caixa retangular", Exercicios.Exercicio01),
-            ("2. Volume de um cilindro", Exercicios.Exercicio02),
-            ("3. Consumo de combustível (km/L)", Exercicios.Exercicio03),
-            ("4. Converter temperatura (C°→F°)", Exercicios.Exercicio04),
-            ("5. Salário com comissão de vendas", Exercicios.Exercicio05),
-            ("6. Calcular média harmônica", Exercicios.Exercicio06),
-            ("7. Calcular média ponderada", Exercicios.Exercicio07),
-            ("8. Verificador de número primo", Exercicios.Exercicio08),
-            ("9. Área de terreno retangular", Exercicios.Exercicio09),
-            ("10. Padaria Hotpão 💀", Exercicios.Exercicio10),
-            ("11. Calcular dias de vida", Exercicios.Exercicio11),
-            ("12. Salário com aumento e impostos", Exercicios.Exercicio12),
-            ("13. A + B é menor que C?", Exercicios.Exercicio13),
-            ("14. Ordenação decrescente de 3 números", Exercicios.Exercicio14),
-            ("15. Calcular IMC", Exercicios.Exercicio15),
-            ("16. Par ou ímpar?", Exercicios.Exercicio16),
-            ("17. C = A == B ? A + B : A * B;", Exercicios.Exercicio17),
-            ("18. Ímpares entre 100 e 200", Exercicios.Exercicio18),
-            ("19. Soma de ímpares múltiplos de 3 (1-500)", Exercicios.Exercicio19),
-            ("20. Calcular tabuada ", Exercicios.Exercicio20),
-            ("21. Calcular fatorial", Exercicios.Exercicio21),
-            ("22. Sequência de Fibonacci até um número", Exercicios.Exercicio22),
-            ("23. FizzBuzz de 1 a 100", Exercicios.Exercicio23)
+            ("2. Converter temperatura (F°→C°)", Exercicios.Exercicio02),
+            ("3. Volume de um cilindro", Exercicios.Exercicio03),
+            ("4. Consumo de combustível (km/L)", Exercicios.Exercicio04),
+            ("5. Volume de uma esfera", Exercicios.Exercicio05),
+            ("6. Converter temperatura (C°→F°)", Exercicios.Exercicio06),
+            ("7. Salário com comissão de vendas", Exercicios.Exercicio07),
+            ("8. Volume de uma lata de óleo", Exercicios.Exercicio08),
+            ("9. Calcular média harmônica", Exercicios.Exercicio09),
+            ("10. Calcular média ponderada", Exercicios.Exercicio10),
         ];
 
         string[] opcoes = [.. exercicios.Select(x => x.Nome)];
@@ -71,7 +58,7 @@ class Program
     static string FitToWidth(string text, int width)
     {
         if (text.Length <= width) return text.PadRight(width);
-        return text[..(width - 1)] + "…";
+        return string.Concat(text.AsSpan(width - 1), "…");
     }
 
     static int Select(string[] options, int initialSelectedIndex)
